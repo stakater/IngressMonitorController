@@ -78,7 +78,7 @@ Additional Appinsights configurations can be added in the `EndpointMonitor`, cur
 | Fields                                  | Description                                                                                                                                      |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | StatusCode  | Returned status code that is counted as a success. Possible values: [HTTP Status Codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) |
-| RetryEnable | If its `true`, falied test will be retry after a short interval. Possible values: `true, false`                                                  |
+| RetryEnable | If its `true`, failed test will be retry after a short interval. Possible values: `true, false`                                                  |
 | Frequency   | Sets how often the test should run from each test location. Possible values: `300,600,900` seconds                                               |
 
 ## Example: 
