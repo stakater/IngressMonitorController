@@ -36,7 +36,7 @@ Currently additional pingdom configurations can be added through these fields:
 | NotifyWhenBackUp          | Set to "false" to disable recovery notifications |
 | PostDataEnvVar            | Send post data. - [see below](#post-data-checks) |
 | RequestHeaders            | Custom request headers (e.g. {"Accept"="application/json"}) |
-| RequestHeadersEnvVar      | Custom request headers that should be stored in an environemnt variable, e.g., authentication headers. Behaves the same as PostDataEnvVar - [see below](#post-data-checks) |
+| RequestHeadersEnvVar      | Custom request headers that should be stored in an environment variable, e.g., authentication headers. Behaves the same as PostDataEnvVar - [see below](#post-data-checks) |
 | BasicAuthUser             | Required for basic-authentication checks - [see below](#basic-auth-checks) |
 | ShouldContain             | Set to text string that has to be present in the HTML code of the page (configures "Should contain") |
 | Tags                      | Comma separated set of tags to apply to check (e.g. "testing,aws") |

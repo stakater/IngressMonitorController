@@ -91,7 +91,7 @@ func UptimeMonitorMonitorToBaseMonitorMapper(uptimeMonitor UptimeMonitorMonitor)
 
 #### Configuration
 
-You can add additional configuration in [endpointmonitor_types.go](./pkg/apis/endpointmonitor/v1alpha1/endpointmonitor_types.go)
+You can add additional configuration in [endpointmonitor_types.go](api/v1alpha1/endpointmonitor_types.go)
 And then handle it accordingly in your monitor's implementation.
 
 #### Examples
