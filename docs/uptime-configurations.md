@@ -11,7 +11,7 @@ Additional uptime configurations can be added through following fields:
 |:----------------------------------------------------:|:------------------------------------------------------------:|
 | Interval            | The uptime check interval in seconds                    |
 | CheckType        | The uptime check type that can be HTTP/DNS/ICMP etc. |
-| Contacts | Add one or more contact groups separated by `,` |
+| Contacts | Add one or more contact groups separated by `,`. Overrides the value of `alertContacts` from the Uptime provider in the controller's config, which uses the same format. If neither is set, the `Default` group is used |
 | Locations | Add different locations for the check |
 
 ## Example: 

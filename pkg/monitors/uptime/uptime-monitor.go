@@ -35,7 +35,7 @@ func (monitor *UpTimeMonitorService) Equal(oldMonitor models.Monitor, newMonitor
 
 	// using processed config to avoid unnecessary update call because of default values
 	// like contacts and sorted locations
-	if !(reflect.DeepEqual(processProviderConfig(oldMonitor), processProviderConfig(newMonitor))) {
+	if !(reflect.DeepEqual(monitor.processProviderConfig(oldMonitor), monitor.processProviderConfig(newMonitor))) {
 		log.Info(fmt.Sprintf("There are some new changes in %s monitor", newMonitor.Name))
 		return false
 	}
@@ -106,7 +106,7 @@ func (monitor *UpTimeMonitorService) Add(m models.Monitor) {
 	headers["Content-Type"] = "application/json"
 	headers["Accepts"] = "application/json"
 
-	body := processProviderConfig(m)
+	body := monitor.processProviderConfig(m)
 
 	jsonBody, err := json.Marshal(body)
 	if err == nil {
@@ -149,7 +149,7 @@ func (monitor *UpTimeMonitorService) Update(m models.Monitor) {
 	headers["Authorization"] = "Token " + monitor.apiKey
 	headers["Content-Type"] = "application/json"
 
-	body := processProviderConfig(m)
+	body := monitor.processProviderConfig(m)
 
 	jsonBody, err := json.Marshal(body)
 	log.Info(string(jsonBody))
@@ -204,7 +204,7 @@ func (monitor *UpTimeMonitorService) Remove(m models.Monitor) {
 	}
 }
 
-func processProviderConfig(m models.Monitor) map[string]interface{} {
+func (monitor *UpTimeMonitorService) processProviderConfig(m models.Monitor) map[string]interface{} {
 
 	// Retrieve provider configuration
 	providerConfig, _ := m.Config.(*endpointmonitorv1alpha1.UptimeConfig)
@@ -226,11 +226,13 @@ func processProviderConfig(m models.Monitor) map[string]interface{} {
 	} else {
 		locations := strings.Split("US-East,US-West,GBR", ",") // by default 3 lcoations for a check
 		sort.Strings(locations)
-		body["locations"] = util.SplitAndSort(providerConfig.Locations, ",")
+		body["locations"] = locations
 	}
 
 	if providerConfig != nil && len(providerConfig.Contacts) != 0 {
 		body["contact_groups"] = util.SplitAndSort(providerConfig.Contacts, ",")
+	} else if len(monitor.alertContacts) != 0 {
+		body["contact_groups"] = util.SplitAndSort(monitor.alertContacts, ",") // alertContacts of the provider in config.yaml
 	} else {
 		body["contact_groups"] = strings.Split("Default", ",") // use default use email as a contact
 	}
